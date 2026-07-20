@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>행운의 로또 번호 추천기</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+h1{
+    color:#0077cc;
+}
+
+.buttons{
+    margin:25px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+    color:white;
+    transition:.3s;
+}
+
+.generate{
+    background:#0077cc;
+}
+
+.generate:hover{
+    background:#005ea5;
+}
+
+.share{
+    background:#28a745;
+}
+
+.share:hover{
+    background:#1e7e34;
+}
+
+.set{
+    margin:20px auto;
+    padding:15px;
+    border-radius:15px;
+    background:#f4f4f4;
+}
+
+.balls{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:10px;
+}
+
+.ball{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎲 행운의 로또 번호 추천기</h1>
+
+<p>버튼을 누르면 로또 번호 5세트를 추천합니다.</p>
+
+<div class="buttons">
+    <button class="generate" onclick="generateFive()">
+        번호 5세트 추천
+    </button>
+
+    <button class="share" onclick="shareSite()">
+        📱 공유하기
+    </button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function color(num){
+    if(num<=10) return "#fbc400";
+    if(num<=20) return "#69c8f2";
+    if(num<=30) return "#ff7272";
+    if(num<=40) return "#999";
+    return "#7cc576";
+}
+
+function makeSet(){
+
+    let arr=[];
+
+    while(arr.length<6){
+
+        let n=Math.floor(Math.random()*45)+1;
+
+        if(!arr.includes(n))
+            arr.push(n);
+
+    }
+
+    return arr.sort((a,b)=>a-b);
+
+}
+
+function generateFive(){
+
+    const result=document.getElementById("result");
+
+    result.innerHTML="";
+
+    for(let i=1;i<=5;i++){
+
+        const nums=makeSet();
+
+        let html=`
+        <div class="set">
+            <h3>${i}번째 추천 번호</h3>
+            <div class="balls">
+        `;
+
+        nums.forEach(n=>{
+            html+=`
+            <div class="ball"
+                 style="background:${color(n)}">
+                 ${n}
+            </div>`;
+        });
+
+        html+=`
+            </div>
+        </div>`;
+
+        result.innerHTML+=html;
+
+    }
+
+}
+
+async function shareSite(){
+
+    if(navigator.share){
+
+        try{
+            await navigator.share({
+                title:"행운의 로또 번호 추천기",
+                text:"오늘의 로또 번호를 추천받아 보세요!",
+                url:window.location.href
+            });
+        }catch(e){}
+
+    }else{
+
+        navigator.clipboard.writeText(window.location.href);
+
+        alert("현재 페이지 주소가 복사되었습니다.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
